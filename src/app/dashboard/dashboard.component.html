@@ -1,0 +1,148 @@
+<div class="dashboard-container">
+  <h2 class="dashboard-title">Copilot Dashboard</h2>
+ 
+  <div *ngIf="loading">Loading...</div>
+ 
+  <div class="total-chart-list-container" *ngIf="!loading && usageData">
+    <div class="total-chart-container">
+      <h3>Copilot Usage Total List</h3>
+    </div>
+    <div class="total-list-container">    
+        <ul>
+          <li><strong>Total Suggestions:</strong> {{ usageData?.totalSuggestionsCount }}</li>
+          <li><strong>Total Acceptances:</strong> {{ usageData?.totalAcceptancesCount }}</li>
+          <li><strong>Total Active Users:</strong> {{ usageData?.totalActiveUsers }}</li>
+        </ul>
+      </div>
+ 
+ <!-- Date Filter Section -->
+ <h3 class="chart-title">Total Suggestions and Acceptances Over Time</h3>
+ <div class="date-filter">
+   <label for="startDate">Start Date:</label>
+   <input type="date" id="startDate" [(ngModel)]="startDate" (change)="filterLineChartData()" />
+   <label for="endDate">End Date:</label>
+   <input type="date" id="endDate" [(ngModel)]="endDate" (change)="filterLineChartData()" />
+ </div>
+ 
+ <!-- Line Chart Section -->
+    <div class="line-chart-container" *ngIf="lineChartData && lineChartData.datasets.length > 0">
+      <canvas
+        baseChart
+        [datasets]="lineChartData.datasets"
+        [labels]="lineChartData.labels"
+        [type]="'line'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+ 
+    <h3 class="breakdown-list">Language Breakdown Analysis</h3>
+    <div class="breakdown-list-container">
+      <ul class="breakdown-list">
+        <li *ngFor="let item of usageData?.breakdown; let i = index"
+        [ngClass]="'sticky-note sticky-note-' + (i % 3)"
+        (click)="setBreakdownChartData(item)">
+          <p><strong>Language:</strong> {{ item.language }}</p>
+          <p><strong>Suggestions:</strong> {{ item.suggestionsCount }}</p>
+          <p><strong>Acceptances:</strong> {{ item.acceptancesCount }}</p>
+          <p><strong>Active Users:</strong> {{ item.activeUsers }}</p>
+        </li>
+      </ul>
+    </div>
+ 
+    <div class="breakdown-chart-container" *ngIf="breakdownChartData && breakdownChartData.datasets.length > 0">
+      <h3>Breakdown Usage: {{ selectedItem?.language }}</h3>
+      <canvas
+        baseChart
+        [datasets]="breakdownChartData.datasets"
+        [labels]="breakdownChartData.labels"
+        [type]="'pie'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+ 
+    <!-- Code Suggestion Types Chart -->
+    <h3 class="chart-title">Code Suggestion Types Distribution</h3>
+    <div class="line-chart-container" *ngIf="suggestionTypesChartData && suggestionTypesChartData.datasets.length > 0">
+      <canvas
+        baseChart
+        [datasets]="suggestionTypesChartData.datasets"
+        [labels]="suggestionTypesChartData.labels"
+        [type]="'doughnut'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+ 
+    <!-- Peak Hours Chart -->
+    <h3 class="chart-title">Peak Coding Hours Analysis</h3>
+    <div class="line-chart-container" *ngIf="peakHoursChartData && peakHoursChartData.datasets.length > 0">
+      <canvas
+        baseChart
+        [datasets]="peakHoursChartData.datasets"
+        [labels]="peakHoursChartData.labels"
+        [type]="'bar'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+ 
+    <!-- Code Quality Metrics Chart -->
+    <h3 class="chart-title">Code Quality & Compilation Metrics</h3>
+    <div class="line-chart-container" *ngIf="qualityMetricsChartData && qualityMetricsChartData.datasets.length > 0">
+      <canvas
+        baseChart
+        [datasets]="qualityMetricsChartData.datasets"
+        [labels]="qualityMetricsChartData.labels"
+        [type]="'line'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+ 
+    <!-- Date Filter Section -->
+    <h3>Active Users Over Time</h3>
+ <div class="date-filter">
+   <label for="startDate">Start Date:</label>
+   <input type="date" id="startDate" [(ngModel)]="startDate" (change)="filterLineChartData(); filterActiveUsersChartData()" />
+   <label for="endDate">End Date:</label>
+   <input type="date" id="endDate" [(ngModel)]="endDate" (change)="filterLineChartData(); filterActiveUsersChartData()" />
+ </div>
+ 
+<div class="line-chart-container" *ngIf="activeUsersBarChartData && activeUsersBarChartData.datasets.length > 0">
+      <canvas
+        baseChart
+        [datasets]="activeUsersBarChartData.datasets"
+        [labels]="activeUsersBarChartData.labels"
+        [type]="'line'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+ 
+    <h3 class="chart-title">Per-Person AI Hours & Lines of Code Metrics</h3>
+    <div class="line-chart-container" *ngIf="personHourlyMetricsChartData && personHourlyMetricsChartData.datasets.length > 0">
+      <canvas
+        baseChart
+        [datasets]="personHourlyMetricsChartData.datasets"
+        [labels]="personHourlyMetricsChartData.labels"
+        [type]="'bar'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+ 
+ <h3 class="chart-title">Active Users over Language</h3>
+<div class="line-chart-container" *ngIf="barChartData && barChartData.datasets.length > 0">
+      <canvas
+        baseChart
+        [datasets]="barChartData.datasets"
+        [labels]="barChartData.labels"
+        [type]="'bar'"
+        [options]="chartOptions"
+        [legend]="true">
+      </canvas>
+    </div>
+  </div>
+</div>
